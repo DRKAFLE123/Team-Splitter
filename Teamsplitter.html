@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Splitter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-section, .output-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #2c3e50;
+            margin: 20px 0 15px 0;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: vertical;
+            margin-bottom: 15px;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .split-options {
+            margin-bottom: 20px;
+        }
+
+        .split-options input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .player-options {
+            margin: 20px 0;
+        }
+
+        .player-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-bottom: 10px;
+            background: white;
+        }
+
+        .player-custom {
+            margin-top: 10px;
+        }
+
+        .player-custom input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 10px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .action-btn:active {
+            transform: translateY(0);
+        }
+
+        .team-name-input {
+            margin-bottom: 15px;
+        }
+
+        .team-name-input input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .teams-container {
+            display: grid;
+            gap: 20px;
+        }
+
+        .team {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+
+        .team-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .team-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .team-count {
+            background: #3498db;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .team-members {
+            list-style: none;
+        }
+
+        .team-members li {
+            padding: 10px;
+            margin-bottom: 5px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 3px solid #27ae60;
+        }
+
+        .storage-info {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+
+        .clear-storage {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .clear-storage:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Team Splitter</h1>
+            <p>Split your team members quickly and fairly</p>
+        </div>
+
+        <div class="content">
+            <div class="input-section">
+                <h2>Input Names</h2>
+                <textarea id="namesInput" placeholder="Enter names, one per line:
+John Doe
+Jane Smith
+Mike Johnson
+..."></textarea>
+                
+                <div class="team-name-input">
+                    <input type="text" id="teamNamePrefix" placeholder="Team name prefix (e.g., 'Team', 'Group', 'Squad')">
+                </div>
+
+                <h3>Split by Number of Teams</h3>
+                <div class="split-options">
+                    <input type="number" id="customSplit" placeholder="Enter number of teams (e.g., 2, 4, 8)">
+                </div>
+
+                <h3>Split by Players Per Team</h3>
+                <div class="player-options">
+                    <select id="playerCount" class="player-select" onchange="handlePlayerCountChange()">
+                        <option value="half">Half-Half</option>
+                        <option value="2">2 players per team</option>
+                        <option value="5">5 players per team</option>
+                        <option value="11">11 players per team</option>
+                        <option value="custom">Custom players per team</option>
+                    </select>
+                    
+                    <div id="customPlayerCount" class="player-custom" style="display: none;">
+                        <input type="number" id="customPlayerInput" placeholder="Enter players per team">
+                    </div>
+                </div>
+
+                <button class="action-btn" onclick="splitTeams()">Split Teams</button>
+
+                <div class="storage-info">
+                    <p>Names are automatically saved in your browser</p>
+                    <button class="clear-storage" onclick="clearStorage()">Clear Saved Names</button>
+                </div>
+            </div>
+
+            <div class="output-section">
+                <h2>Teams</h2>
+                <div id="teamsContainer" class="teams-container">
+                    <p style="text-align: center; color: #7f8c8d; padding: 40px;">
+                        Teams will appear here after splitting
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPlayerOption = 'half';
+
+        // Load saved names when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedNames();
+        });
+
+        function handlePlayerCountChange() {
+            const playerSelect = document.getElementById('playerCount');
+            const customPlayerDiv = document.getElementById('customPlayerCount');
+            
+            currentPlayerOption = playerSelect.value;
+            
+            if (currentPlayerOption === 'custom') {
+                customPlayerDiv.style.display = 'block';
+            } else {
+                customPlayerDiv.style.display = 'none';
+            }
+        }
+
+        function splitTeams() {
+            const namesInput = document.getElementById('namesInput').value;
+            const teamNamePrefix = document.getElementById('teamNamePrefix').value || 'Team';
+            const customSplitValue = document.getElementById('customSplit').value;
+            
+            if (!namesInput.trim()) {
+                alert('Please enter some names!');
+                return;
+            }
+
+            // Save names to localStorage
+            saveNames(namesInput);
+
+            const names = namesInput.split('\n')
+                .map(name => name.trim())
+                .filter(name => name.length > 0);
+
+            if (names.length === 0) {
+                alert('Please enter valid names!');
+                return;
+            }
+
+            let teams = [];
+            
+            // Check if user wants to split by number of teams
+            if (customSplitValue && customSplitValue > 0) {
+                // Use team count method
+                const numberOfTeams = parseInt(customSplitValue);
+
+                if (numberOfTeams > names.length) {
+                    alert(`Cannot create ${numberOfTeams} teams with only ${names.length} people!`);
+                    return;
+                }
+
+                // Shuffle names randomly
+                const shuffledNames = [...names].sort(() => Math.random() - 0.5);
+
+                // Calculate team sizes
+                const teamSizes = [];
+                let remaining = shuffledNames.length;
+                for (let i = 0; i < numberOfTeams; i++) {
+                    const size = Math.ceil(remaining / (numberOfTeams - i));
+                    teamSizes.push(size);
+                    remaining -= size;
+                }
+
+                // Distribute names to teams
+                let nameIndex = 0;
+                
+                for (let i = 0; i < numberOfTeams; i++) {
+                    const teamSize = teamSizes[i];
+                    teams.push(shuffledNames.slice(nameIndex, nameIndex + teamSize));
+                    nameIndex += teamSize;
+                }
+            } else {
+                // Use player count method
+                let playersPerTeam;
+                
+                if (currentPlayerOption === 'half') {
+                    playersPerTeam = Math.ceil(names.length / 2);
+                } else if (currentPlayerOption === 'custom') {
+                    // Get custom player count directly from input
+                    const customValue = document.getElementById('customPlayerInput').value;
+                    if (!customValue || customValue <= 0) {
+                        alert('Please enter a valid custom player count!');
+                        return;
+                    }
+                    playersPerTeam = parseInt(customValue);
+                } else {
+                    playersPerTeam = parseInt(currentPlayerOption);
+                }
+
+                if (playersPerTeam > names.length) {
+                    alert(`Cannot create teams with ${playersPerTeam} players with only ${names.length} people!`);
+                    return;
+                }
+
+                // Calculate number of teams needed
+                const numberOfTeams = Math.ceil(names.length / playersPerTeam);
+
+                // Shuffle names randomly
+                const shuffledNames = [...names].sort(() => Math.random() - 0.5);
+
+                // Distribute names to teams
+                for (let i = 0; i < numberOfTeams; i++) {
+                    const startIndex = i * playersPerTeam;
+                    const endIndex = startIndex + playersPerTeam;
+                    teams.push(shuffledNames.slice(startIndex, endIndex));
+                }
+            }
+
+            displayTeams(teams, teamNamePrefix);
+        }
+
+        function displayTeams(teams, prefix) {
+            const container = document.getElementById('teamsContainer');
+            container.innerHTML = '';
+
+            if (teams.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #7f8c8d; padding: 40px;">No teams could be created with the current settings</p>';
+                return;
+            }
+
+            teams.forEach((team, index) => {
+                const teamElement = document.createElement('div');
+                teamElement.className = 'team';
+                
+                const teamName = `${prefix} ${index + 1}`;
+                
+                teamElement.innerHTML = `
+                    <div class="team-header">
+                        <div class="team-title">${teamName}</div>
+                        <div class="team-count">${team.length} members</div>
+                    </div>
+                    <ul class="team-members">
+                        ${team.map(member => `<li>${member}</li>`).join('')}
+                    </ul>
+                `;
+                
+                container.appendChild(teamElement);
+            });
+        }
+
+        function saveNames(names) {
+            localStorage.setItem('teamSplitterNames', names);
+        }
+
+        function loadSavedNames() {
+            const savedNames = localStorage.getItem('teamSplitterNames');
+            if (savedNames) {
+                document.getElementById('namesInput').value = savedNames;
+            }
+        }
+
+        function clearStorage() {
+            localStorage.removeItem('teamSplitterNames');
+            document.getElementById('namesInput').value = '';
+            alert('Saved names have been cleared!');
+        }
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                splitTeams();
+            }
+        });
+    </script>
+</body>
+</html>
